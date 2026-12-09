@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react"
 import RampPresentation from "@/components/ramp-presentation"
 import { ProductBlock, ProductHero, ProductPage, productMetadata } from "@/components/product-page"
 
@@ -35,7 +34,7 @@ export default function NakladaniSOdpadyPage() {
               <div>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <a aria-label={`Prohlédnout řešení – ${title}`} href={`/nakladani-s-odpady/${slug}`}>Prohlédnout řešení <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <a aria-label={`Prohlédnout řešení – ${title}`} href={`/nakladani-s-odpady/${slug}`}>Prohlédnout řešení</a>
               </div>
             </article>
           ))}

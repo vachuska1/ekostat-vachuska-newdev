@@ -1,4 +1,4 @@
-import { ArrowDown, Route, Layers, Maximize, Truck, Scale, ClipboardList } from "lucide-react"
+import { Route, Layers, Maximize, Truck, Scale, ClipboardList } from "lucide-react"
 import { ProductBlock } from "@/components/product-page"
 import ZoomImage from "@/components/zoom-image"
 import RampInquiry from "@/components/ramp-inquiry"
@@ -34,7 +34,7 @@ export default function RampPresentation() {
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
             <p className="max-w-3xl text-lg leading-relaxed">Modulární betonová rampa zpřístupňuje kontejnery shora a umožňuje navrhnout trasu vozidel podle prostoru sběrného dvora. Prefabrikované segmenty tvoří sestavu, kterou lze postupně upravovat s ohledem na provoz a množství sbíraných komodit.</p>
-            <a href="#poptavka-rampa" className="action action-green mt-6">Poptat rampu <ArrowDown size={18} aria-hidden="true" /></a>
+            <a href="#poptavka-rampa" className="action action-green mt-6">Poptat rampu</a>
           </div>
           <ZoomImage {...gallery[0]} eager />
         </div>

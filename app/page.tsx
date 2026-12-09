@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ArrowUpRight, ArrowRight } from "lucide-react"
 import Footer from "@/components/footer"
 import ImageGallery from "@/components/image-gallery"
 import { productLinks } from "@/lib/products"
@@ -26,8 +25,8 @@ export default function Home() {
             <h1>Dáváme materiálům<br /><span>novou hodnotu.</span></h1>
             <p>Proměňujeme odpadní materiály v příležitosti pro stavebnictví. S důrazem na účelné využití zdrojů a praktická řešení.</p>
             <div className="flex flex-wrap gap-4 mt-9">
-              <a href="#vyrobky" className="action">Naše výrobky a technologie <ArrowRight size={18} aria-hidden="true" /></a>
-              <a href="#kontakt" className="action action-outline">Kontaktujte nás <ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a href="#vyrobky" className="action">Naše výrobky a technologie</a>
+              <a href="#kontakt" className="action action-outline">Kontaktujte nás</a>
             </div>
           </div>
         </section>
@@ -37,7 +36,7 @@ export default function Home() {
           <div className="intro-copy space-y-5">
             <p>Společnost EKOSTAT a.s. se zabývá využitím širokého okruhu odpadních materiálů. Největší pozornost věnujeme zpracování prašných anorganických odpadů, stavebních a demoličních odpadů a odpadních plastů.</p>
             <p>Stavíme na moderních řešeních, která vedou v průmyslu výroby stavebních hmot a zpracování odpadů ke snižování nákladů a zároveň ke snižování spotřeby přírodních neobnovitelných zdrojů.</p>
-            <Link href="/environment" className="inline-flex items-center gap-4 text-primary font-semibold">Náš přístup <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link href="/environment" className="inline-flex items-center gap-4 text-primary font-semibold">Náš přístup</Link>
           </div>
         </section>
 
@@ -48,7 +47,7 @@ export default function Home() {
             <div className="products-grid">
               {products.map((product) => <article className="product-card" key={product.href}>
                 <img src={product.image} alt={product.title} width={640} height={420} loading="lazy" decoding="async" />
-                <div><span className="eyebrow text-primary">{product.label}</span><h3>{product.title}</h3><p>{product.text}</p><Link href={product.href} aria-label={`Prohlédnout řešení – ${product.title}`}>Prohlédnout řešení <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+                <div><span className="eyebrow text-primary">{product.label}</span><h3>{product.title}</h3><p>{product.text}</p><Link href={product.href} aria-label={`Prohlédnout řešení – ${product.title}`}>Prohlédnout řešení</Link></div>
               </article>)}
             </div>
           </div>
@@ -57,7 +56,7 @@ export default function Home() {
         <section className={`${container} section-space`}>
           <div className="material-panel">
             <img src="/kamenivo3.jpg" alt="Kamenivo jako výsledek materiálového využití odpadů" width={800} height={800} loading="lazy" />
-            <div><p className="eyebrow text-[#b8dca9]">Materiálové využití odpadů</p><h2 className="section-title mt-6">Další život<br />pro cenné zdroje.</h2><p>Opíráme se o vlastní, více jak 20leté zkušenosti v oblasti zpracování vybraných odpadů a jejich praktické využití. Spolupracujeme s výrobci stavebních hmot a municipalitami s cílem přispívat k udržitelné výrobě.</p><Link href="/environment" className="action">Více o našem přístupu <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+            <div><p className="eyebrow text-[#b8dca9]">Materiálové využití odpadů</p><h2 className="section-title mt-6">Další život<br />pro cenné zdroje.</h2><p>Opíráme se o vlastní, více jak 20leté zkušenosti v oblasti zpracování vybraných odpadů a jejich praktické využití. Spolupracujeme s výrobci stavebních hmot a municipalitami s cílem přispívat k udržitelné výrobě.</p><Link href="/environment" className="action">Více o našem přístupu</Link></div>
           </div>
         </section>
 
@@ -76,7 +75,7 @@ export default function Home() {
         </section>
 
         <section className={`${container} pb-16 md:pb-24`}>
-          <div className="contact-panel"><div><p className="eyebrow text-primary mb-5">Pojďme spolupracovat</p><h2 className="section-title">Hledáte vhodné řešení?</h2><p className="mt-5 text-muted-foreground">Napište nám o svém projektu. Rádi s vámi probereme možnosti.</p></div><a className="action action-green shrink-0" href="mailto:vachuska@ekostat.cz?subject=Popt%C3%A1vka%20%E2%80%93%20EKOSTAT">Odeslat poptávku e-mailem <ArrowUpRight size={18} aria-hidden="true" /></a></div>
+          <div className="contact-panel"><div><p className="eyebrow text-primary mb-5">Pojďme spolupracovat</p><h2 className="section-title">Hledáte vhodné řešení?</h2><p className="mt-5 text-muted-foreground">Napište nám o svém projektu. Rádi s vámi probereme možnosti.</p></div><a className="action action-green shrink-0" href="mailto:vachuska@ekostat.cz?subject=Popt%C3%A1vka%20%E2%80%93%20EKOSTAT">Odeslat poptávku e-mailem</a></div>
         </section>
       </main>
       <Footer />

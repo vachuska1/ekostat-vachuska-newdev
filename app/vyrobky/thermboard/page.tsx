@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, Flame, Layers, PanelTop, PanelsTopLeft } from "lucide-react"
+import { Building2, Flame, Layers, PanelTop, PanelsTopLeft } from "lucide-react"
 import { DownloadLinks, ProductBlock, ProductHero, ProductPage, productMetadata } from "@/components/product-page"
 import ZoomImage from "@/components/zoom-image"
 import { downloads, productLinks } from "@/lib/products"
@@ -47,7 +47,7 @@ export default function ThermBoardPage() {
       <ProductBlock title="Oblasti použití">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {applications.map(({ title, href, icon: Icon }) => (
-            <li key={href}><a className="flex h-full items-center gap-4 rounded-xl border border-border p-5 font-semibold hover:bg-accent" href={href}><Icon className="shrink-0 text-primary" aria-hidden="true" />{title}<ArrowUpRight size={18} className="ml-auto shrink-0 text-primary" aria-hidden="true" /></a></li>
+            <li key={href}><a className="flex h-full items-center gap-4 rounded-xl border border-border p-5 font-semibold hover:bg-accent" href={href}><Icon className="shrink-0 text-primary" aria-hidden="true" />{title}</a></li>
           ))}
         </ul>
       </ProductBlock>

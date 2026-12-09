@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "EKOSTAT a.s. - Ekologické řešení pro budoucnost",
   description:
     "Komplexní řešení pro nakládání s odpady, modulové ploty a umělé kamenivo. Moderní technologie pro udržitelnou budoucnost.",
-  generator: "v0.app",
 }
 
 export default function RootLayout({
