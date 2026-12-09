@@ -1,0 +1,17 @@
+export const thermboardParameters = [
+  ["Rozměry desky", "300 × 600 mm"],
+  ["Celková tloušťka", "29 mm"],
+  ["Plocha jedné desky", "0,18 m²"],
+  ["Spotřeba", "cca 5,56 ks/m²"],
+  ["Povrchové desky", "2 × 4 mm, cementovláknité"],
+  ["Izolační jádro", "Polystyren 20 mm"],
+  ["Hmotnost jedné desky", "cca 3,1 kg"],
+  ["Plošná hmotnost", "cca 17,2 kg/m²"],
+  ["Obvodová drážka", "5 × 20 mm"],
+  ["Spojovací pero", "40 × 4 mm"],
+  ["Lepení spoje", "Nízkoexpanzní PUR lepicí pěna"],
+  ["Tolerance délky a šířky", "± 3 mm"],
+  ["Diagonální tolerance", "≤ 3 mm"],
+  ["Tolerance tloušťky", "± 0,5 mm"],
+  ["Balení", "Od 100 ks na paletě"],
+]

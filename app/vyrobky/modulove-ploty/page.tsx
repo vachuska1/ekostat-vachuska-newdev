@@ -1,5 +1,4 @@
 import ProductSection from "@/components/product-section"
-import Footer from "@/components/footer"
 
 const productData = {
   title: "Modulové ploty",
@@ -16,15 +15,11 @@ const productData = {
 
 export default function ModulovePlotyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <ProductSection
-        id="modulove-ploty"
-        title={productData.title}
-        content={productData.content}
-        images={productData.images}
-      />
-
-      <Footer />
-    </div>
+    <ProductSection
+      id="modulove-ploty"
+      title={productData.title}
+      content={productData.content}
+      images={productData.images}
+    />
   )
 }

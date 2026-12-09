@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.ekostat-vachuska.cz/</loc>
-    <lastmod>2025-09-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.ekostat-vachuska.cz/nakladani-s-odpady/chytre-kontejnery</loc>
-    <lastmod>2025-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ekostat-vachuska.cz/nakladani-s-odpady/osvetove-hlasice</loc>
-    <lastmod>2025-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://www.ekostat.cz/</loc></url>
+  <url><loc>https://www.ekostat.cz/environment</loc></url>
+  <url><loc>https://www.ekostat.cz/nakladani-s-odpady</loc></url>
+  <url><loc>https://www.ekostat.cz/nakladani-s-odpady/chytre-kontejnery</loc></url>
+  <url><loc>https://www.ekostat.cz/nakladani-s-odpady/mobilni-kontejnery</loc></url>
+  <url><loc>https://www.ekostat.cz/nakladani-s-odpady/osvetove-hlasice</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/chytre-kontejnery</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/ecowall</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/modulove-ploty</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/thermboard</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/ekostab</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/delici-pricky</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/suche-podlahy</loc></url>
+  <url><loc>https://www.ekostat.cz/vyrobky/ploche-strechy</loc></url>
 </urlset>

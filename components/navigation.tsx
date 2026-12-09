@@ -1,140 +1,69 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
 import { ChevronDown, Menu, X } from "lucide-react"
+import { productLinks } from "@/lib/products"
 
-const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+const mainLinks = [
+  { title: "Nakládání s odpady – variabilní rampy", href: "/nakladani-s-odpady" },
+  { title: "Environment", href: "/environment" },
+  { title: "Přírodní kámen", href: "https://www.krasnykamen.cz/" },
+]
+const navLink = "flex items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-sm font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
 
-  const menuItems = [
-    {
-      title: "Výrobky",
-      href: "/",
-      items: [
-        { title: "Umělé kamenivo EKOSTAB", href: "https://ekostabsystem.cz/", external: true },
-        { title: "Dělicí příčky", href: "https://www.superpricky.cz/", external: true },
-        { title: "Předsazené stěny", href: "https://www.superpricky.cz/", external: true },
-        { title: "Suché podlahy", href: "/vyrobky/umele-kamenivo" },
-        { title: "Ploché střechy", href: "/vyrobky/umele-kamenivo" },
-      ],
-    },
-    { title: "Nakládání s odpady", href: "/nakladani-s-odpady" },
-    { title: "Environment", href: "/environment" },
-    {
-      title: "Předsazené stěny",
-      href: "https://www.recyclesound.info/",
-      external: true,
-      items: [
-        { title: "Variabilní rampy", href: "https://www.smilesys.cz/variabilni-rampa/", external: true },
-        { title: "Chytré hlásiče", href: "/nakladani-s-odpady/osvetove-hlasice" },
-      ],
-    },
-    { title: "Dělicí příčky", href: "https://www.superpricky.cz/", external: true },
-    { title: "Přírodní kámen", href: "https://www.krasnykamen.cz/", external: true },
-  ]
+export default function Navigation() {
+  const [mobile, setMobile] = useState(false)
+  const [products, setProducts] = useState(false)
+  const mobileButton = useRef<HTMLButtonElement>(null)
+  const productButton = useRef<HTMLButtonElement>(null)
+
+  function closeMenu() {
+    setMobile(false)
+    setProducts(false)
+  }
 
   return (
-    <nav aria-label="Hlavní navigace" className="site-nav bg-primary text-white sticky top-0 z-50 border-b border-white/10 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 gap-6">
-          <Link href="/" className="text-2xl font-bold tracking-tight whitespace-nowrap">
-            EKOSTAT a.s.
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-            {menuItems.map((item) => (
-              <div key={item.title} className="relative group">
-                <Link
-                  href={item.href || "#"}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-200"
-                >
-                  <span>{item.title}</span>
-                  {item.items && <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none" />}
-                </Link>
-                {item.items && (
-                  <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 motion-reduce:transition-none">
-                    <div className="rounded-xl border border-border bg-white p-1.5 text-foreground shadow-xl">
-                    {item.items.map((subItem) => (
-                      <Link
-                        key={subItem.title}
-                        href={subItem.href}
-                        target={subItem.external ? "_blank" : undefined}
-                        rel={subItem.external ? "noopener noreferrer" : undefined}
-                        className="block rounded-lg px-3 py-2.5 text-sm hover:bg-accent focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-200"
-                      >
-                        {subItem.title}
-                      </Link>
-                    ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="lg:hidden rounded-lg p-2 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white transition-colors"
-            aria-label={isOpen ? "Zavřít menu" : "Otevřít menu"}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div id="mobile-menu" className="lg:hidden py-3 border-t border-white/15">
-            {menuItems.map((item) => (
-              <div key={item.title} className="mb-2">
-                <Link
-                  href={item.href || "#"}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  className="flex items-center justify-between w-full rounded-lg px-3 py-2.5 font-medium hover:bg-white/10 transition-colors duration-200"
-                  onClick={() => {
-                    if (!item.items) setIsOpen(false)
-                    if (item.items) setActiveDropdown(activeDropdown === item.title ? null : item.title)
-                  }}
-                >
-                  <span>{item.title}</span>
-                  {item.items && (
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === item.title ? "rotate-180" : ""}`}
-                    />
-                  )}
-                </Link>
-                {item.items && activeDropdown === item.title && (
-                  <div className="ml-5 mt-1 space-y-1 border-l border-white/20 pl-3">
-                    {item.items.map((subItem) => (
-                      <Link
-                        key={subItem.title}
-                        href={subItem.href}
-                        target={subItem.external ? "_blank" : undefined}
-                        rel={subItem.external ? "noopener noreferrer" : undefined}
-                        className="block rounded-lg px-3 py-2 text-sm hover:bg-white/10 transition-colors duration-200"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {subItem.title}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+    <nav aria-label="Hlavní navigace" className="site-nav sticky top-0 z-50 border-b border-white/10 bg-primary text-white shadow-sm"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu()
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return
+        if (products) {
+          setProducts(false)
+          productButton.current?.focus()
+        } else if (mobile) {
+          closeMenu()
+          mobileButton.current?.focus()
+        }
+      }}>
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
+        <Link href="/" onClick={closeMenu} className="shrink-0 whitespace-nowrap text-2xl font-bold tracking-tight">EKOSTAT a.s.</Link>
+        <button ref={mobileButton} type="button" className="rounded-lg p-2 hover:bg-white/10 lg:hidden" aria-label={mobile ? "Zavřít menu" : "Otevřít menu"} aria-expanded={mobile} aria-controls="hlavni-menu" onClick={() => {
+          if (mobile) closeMenu()
+          else setMobile(true)
+        }}>
+          {mobile ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <ul id="hlavni-menu" className={`${mobile ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto border-t border-white/15 bg-primary px-4 py-3 lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0`}>
+          <li className="relative" onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setProducts(false)
+          }}>
+            <button type="button" ref={productButton} className={`${navLink} w-full justify-between`} aria-expanded={products} aria-controls="menu-vyrobky" onClick={() => setProducts(!products)}>
+              Výrobky <ChevronDown size={16} aria-hidden="true" className={products ? "rotate-180" : undefined} />
+            </button>
+            <ul id="menu-vyrobky" hidden={!products} className="ml-3 border-l border-white/20 pl-2 lg:absolute lg:left-0 lg:top-full lg:ml-0 lg:w-64 lg:rounded-xl lg:border lg:border-border lg:bg-white lg:p-1.5 lg:text-foreground lg:shadow-xl">
+              {Object.values(productLinks).map(({ title, href }) => (
+                <li key={title}><Link href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel={href.startsWith("https:") ? "noopener noreferrer" : undefined} onClick={closeMenu} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-white/10 lg:hover:bg-accent">{title}</Link></li>
+              ))}
+            </ul>
+          </li>
+          {mainLinks.map(({ title, href }) => (
+            <li key={href}><Link href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel={href.startsWith("https:") ? "noopener noreferrer" : undefined} onClick={closeMenu} className={navLink}>{title}</Link></li>
+          ))}
+        </ul>
       </div>
     </nav>
   )
 }
-
-export default Navigation

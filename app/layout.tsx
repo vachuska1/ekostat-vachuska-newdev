@@ -26,7 +26,7 @@ export default function RootLayout({
           <Navigation />
         </Suspense>
         {children}
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   )

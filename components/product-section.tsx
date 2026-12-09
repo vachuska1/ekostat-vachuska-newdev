@@ -1,78 +1,52 @@
-import ImageGallery from "./image-gallery"
+import { ProductBlock, ProductHero, ProductPage } from "@/components/product-page"
+import ZoomImage from "@/components/zoom-image"
+
+const sectionNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const
+type SectionNumber = (typeof sectionNumbers)[number]
 
 interface ProductSectionProps {
   id: string
   title: string
-  content: {
-    nadpis1?: string
-    text1?: string
-    nadpis2?: string
-    text2?: string
-    nadpis3?: string
-    text3?: string
-    nadpis4?: string
-    text4?: string
-    nadpis5?: string
-    text5?: string
-    nadpis6?: string
-    text6?: string
-    nadpis7?: string
-    text7?: string
-    nadpis8?: string
-    text8?: string
-    nadpis9?: string
-    text9?: string
-  }
-  images?: string[]
+  content: Partial<Record<`nadpis${SectionNumber}` | `text${SectionNumber}`, string>>
+  images: string[]
+  parent?: { href: string; title: string }
 }
 
-const ProductSection = ({ id, title, content, images }: ProductSectionProps) => {
+export default function ProductSection({ id, title, content, images, parent }: ProductSectionProps) {
+  const [cover, ...gallery] = images
+  const sections = sectionNumbers.slice(1).map((number) => ({
+    number,
+    heading: content[`nadpis${number}`],
+    text: content[`text${number}`],
+  })).filter(({ heading, text }) => heading || text)
+
   return (
-    <>
-      <section className="bg-primary text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">{title}</h1>
-          </div>
+    <ProductPage>
+      <ProductHero title={title} subtitle={content.nadpis1} parent={parent} image={cover ? { src: cover, alt: title } : undefined}>
+        {content.text1 && <p className="text-lg leading-relaxed">{content.text1}</p>}
+        <a href={`#${id}`} className="action action-green mt-6">Více informací</a>
+      </ProductHero>
+      <ProductBlock title="Podrobnosti" id={id}>
+        <div className="grid gap-5 md:grid-cols-2">
+          {sections.map(({ number, heading, text }) => (
+            <article key={number} className="rounded-xl border border-border bg-accent p-5 sm:p-6">
+              {heading && <h3 className="mb-3 text-xl font-bold">{heading}</h3>}
+              {text && <p className="whitespace-pre-line leading-relaxed">{text}</p>}
+            </article>
+          ))}
         </div>
-      </section>
-
-      <section id={id} className="py-16 content-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="prose prose-lg max-w-none">
-            {content.nadpis1 && <h3 className="text-2xl font-semibold text-gray-800 mb-4">{content.nadpis1}</h3>}
-            {content.text1 && <p className="content-text mb-6">{content.text1}</p>}
-
-            {content.nadpis2 && <h3 className="text-2xl font-semibold text-gray-800 mb-4">{content.nadpis2}</h3>}
-            {content.text2 && <div className="content-text mb-6" dangerouslySetInnerHTML={{ __html: content.text2 }} />}
-
-            {content.nadpis3 && <h3 className="text-2xl font-semibold text-gray-800 mb-4">{content.nadpis3}</h3>}
-            {content.text3 && <div className="content-text mb-6" dangerouslySetInnerHTML={{ __html: content.text3 }} />}
-
-            {content.nadpis4 && <h3 className="text-2xl font-semibold text-gray-800 mb-4">{content.nadpis4}</h3>}
-            {content.text4 && <p className="content-text mb-6">{content.text4}</p>}
-
-            {content.nadpis5 && <h4 className="text-xl font-semibold text-gray-800 mb-3">{content.nadpis5}</h4>}
-            {content.text5 && <p className="content-text mb-6">{content.text5}</p>}
-
-            {content.nadpis6 && <h4 className="text-xl font-semibold text-gray-800 mb-3">{content.nadpis6}</h4>}
-            {content.text6 && <p className="content-text mb-6">{content.text6}</p>}
-
-            {content.nadpis7 && <h4 className="text-xl font-semibold text-gray-800 mb-3">{content.nadpis7}</h4>}
-            {content.text7 && <p className="content-text mb-6">{content.text7}</p>}
-
-            {content.nadpis8 && <h4 className="text-xl font-semibold text-gray-800 mb-3">{content.nadpis8}</h4>}
-            {content.text8 && <div className="content-text mb-6" dangerouslySetInnerHTML={{ __html: content.text8.replace(/\n/g, '<br />') }} />}
-
-            {content.nadpis9 && <h4 className="text-xl font-semibold text-gray-800 mb-3">{content.nadpis9}</h4>}
-            {content.text9 && <p className="content-text mb-6">{content.text9}</p>}
-          </div>
-
-          {images && images.length > 0 && <ImageGallery images={images} title={title} />}
+      </ProductBlock>
+      {gallery.length > 0 && <ProductBlock title="Galerie" tinted>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((image, index) => <ZoomImage key={image} src={image} alt={`${title} – detail ${index + 1}`} fixedRatio />)}
         </div>
-      </section>
-    </>
+      </ProductBlock>}
+      <ProductBlock title="Máte dotaz?">
+        <div className="flex flex-wrap gap-3">
+          <a href={`mailto:vachuska@ekostat.cz?subject=${encodeURIComponent(title)}`} className="action action-green">Napište nám</a>
+          <a className="action" href="tel:+420602305209">+420 602 305 209</a>
+        </div>
+      </ProductBlock>
+    </ProductPage>
   )
 }
-
-export default ProductSection

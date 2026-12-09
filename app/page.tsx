@@ -2,14 +2,16 @@ import Link from "next/link"
 import { ArrowUpRight, ArrowRight } from "lucide-react"
 import Footer from "@/components/footer"
 import ImageGallery from "@/components/image-gallery"
+import { productLinks } from "@/lib/products"
 
 const products = [
-  { title: "Umělé kamenivo", label: "01 / Stavební materiály", image: "/kamenivo3.jpg", text: "Lehké umělé kamenivo RUGEN pro suché podlahy, zásypy a vyrovnávací vrstvy.", href: "/vyrobky/umele-kamenivo" },
-  { title: "Modulové ploty", label: "02 / Stavební systémy", image: "/plot1.jpg", text: "Prohlédněte si naše modulové ploty a možnosti jejich využití.", href: "/vyrobky/modulove-ploty" },
-  { title: "Variabilní rampy", label: "03 / Nakládání s odpady", image: "/variabilni1.png", text: "Modulární řešení pro sběrné dvory, které usnadňuje třídění i manipulaci s odpady.", href: "/nakladani-s-odpady" },
-  { title: "Chytré kontejnery", label: "04 / Sběr odpadů", image: "/smart1.png", text: "Seznamte se s řešením chytrých kontejnerů pro nakládání s odpady.", href: "/nakladani-s-odpady/chytre-kontejnery" },
-  { title: "Mobilní kontejnery", label: "05 / Mobilní řešení", image: "/Mobil1.jpg", text: "Prohlédněte si mobilní kontejnery a jejich využití při sběru odpadů.", href: "/nakladani-s-odpady/mobilni-kontejnery" },
-  { title: "Osvětové hlásiče", label: "06 / Informace a osvěta", image: "/Hlasic1.png", text: "Technologie pro komunikaci a osvětu v oblasti nakládání s odpady.", href: "/nakladani-s-odpady/osvetove-hlasice" },
+  { ...productLinks.aggregate, label: "Stavební materiály", image: "/produkty/ekostab-4-8.webp", text: "Lehké umělé kamenivo EKOSTAB pro vyrovnávací podsyp a zakrytí rozvodů." },
+  { ...productLinks.thermboard, label: "Stavební desky", image: "/produkty/thermboard.webp", text: "Sendvičové desky pro suché podlahy, příčky a předsazené stěny." },
+  { ...productLinks.ecowall, label: "Stavební systémy", image: "/produkty/ecowall.webp", text: "Tenká odvětrávaná předsazená stěna s deskami ThermBoard." },
+  { ...productLinks.partitions, label: "Stavební systémy", image: "/produkty/thermboard-rez.webp", text: "Řešení pro členění vnitřních prostor." },
+  { ...productLinks.floors, label: "Stavební systémy", image: "/produkty/thermboard-podlaha.webp", text: "Podlahové konstrukce s lehkým vyrovnávacím podsypem." },
+  { title: "Variabilní modulární rampy", label: "Nakládání s odpady", image: "/produkty/rampa-celek.webp", text: "Modulární řešení pro sběrné dvory, které usnadňuje třídění i manipulaci s odpady.", href: "/nakladani-s-odpady#variabilni-rampy" },
+  { title: "Modulové ploty", label: "Stavební systémy", image: "/plot1.jpg", text: "Prohlédněte si naše modulové ploty a možnosti jejich využití.", href: "/vyrobky/modulove-ploty" },
 ]
 const container = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
 
@@ -46,7 +48,7 @@ export default function Home() {
             <div className="products-grid">
               {products.map((product) => <article className="product-card" key={product.href}>
                 <img src={product.image} alt={product.title} width={640} height={420} loading="lazy" decoding="async" />
-                <div><span className="eyebrow text-primary">{product.label}</span><h3>{product.title}</h3><p>{product.text}</p><Link href={product.href}>Prohlédnout řešení <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+                <div><span className="eyebrow text-primary">{product.label}</span><h3>{product.title}</h3><p>{product.text}</p><Link href={product.href} aria-label={`Prohlédnout řešení – ${product.title}`}>Prohlédnout řešení <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
               </article>)}
             </div>
           </div>
@@ -70,7 +72,7 @@ export default function Home() {
 
         <section className={`${container} pb-16 md:pb-24`} aria-label="Fotografie technologií">
           <p className="eyebrow text-primary mb-5">Materiály a realizace</p><h2 className="section-title">Technologie v detailu.</h2>
-          <ImageGallery title="Technologie EKOSTAT" images={["/plot1.jpg", "/plot2.jpg", "/plot3.jpg", "/plot4.jpg", "/kamenivo3.jpg", "/kamenivo4.jpg"]} />
+          <ImageGallery title="Technologie EKOSTAT" images={["/plot1.jpg", "/plot2.jpg", "/plot3.jpg", "/plot4.jpg"]} />
         </section>
 
         <section className={`${container} pb-16 md:pb-24`}>

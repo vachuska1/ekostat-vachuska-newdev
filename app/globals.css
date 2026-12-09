@@ -223,3 +223,8 @@ section[id], footer[id] { scroll-margin-top: 100px; }
  .content-section { padding-top: 44px; padding-bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.product-card img[src*="/produkty/"] {
+  object-fit: contain;
+  background: var(--accent);
+}
