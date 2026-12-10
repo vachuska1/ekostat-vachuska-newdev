@@ -18,7 +18,7 @@ export default function MobilniKontejneryPage() {
       title={productData.title}
       content={productData.content}
       images={productData.images}
-      parent={{ href: "/nakladani-s-odpady#dalsi-reseni", title: "Nakládání s odpady" }}
+      parent={{ href: "/nakladani-s-odpady", title: "Nakládání s odpady" }}
     />
   )
 }

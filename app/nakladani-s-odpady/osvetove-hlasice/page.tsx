@@ -16,7 +16,7 @@ export default function OsvetoveHlasicePage() {
       title={productData.title}
       content={productData.content}
       images={productData.images}
-      parent={{ href: "/nakladani-s-odpady#dalsi-reseni", title: "Nakládání s odpady" }}
+      parent={{ href: "/nakladani-s-odpady", title: "Nakládání s odpady" }}
     />
   )
 }

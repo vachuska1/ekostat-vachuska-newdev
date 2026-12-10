@@ -57,7 +57,7 @@ export default function ThermBoardPage() {
       </ProductBlock>
       <ProductBlock title="Dělicí příčky" id="delici-pricky">
         <p className="max-w-3xl leading-relaxed">Desky ThermBoard lze použít také pro dělicí konstrukce v interiéru. Vhodnou skladbu příčky je třeba určit podle požadavků konkrétní stavby. Pro podrobnosti k použití desek v příčkách nás kontaktujte.</p>
-        <a href="#poptavka" className="action action-green mt-5">Poptat řešení příčky</a>
+        <a href={productLinks.partitions.href} className="action action-green mt-5">Prohlédnout superlehkou příčku</a>
       </ProductBlock>
       <ProductBlock title="Dokumenty ke stažení"><DownloadLinks documents={[downloads.board]} /></ProductBlock>
       <ProductBlock title="Máte zájem o desky ThermBoard?" id="poptavka" tinted>

@@ -24,7 +24,7 @@ export function ProductPage({ children }: { children: ReactNode }) {
 type ProductHeroProps = {
   title: string
   subtitle?: string
-  image?: { src: string; alt: string }
+  image?: { src: string; alt: string; fixedRatio?: boolean }
   parent?: { href: string; title: string }
   children?: ReactNode
 }

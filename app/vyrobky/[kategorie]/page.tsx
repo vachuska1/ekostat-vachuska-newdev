@@ -15,15 +15,6 @@ const categories = {
     detail: "Podsyp se rozprostírá kolem instalací a vyrovnává podklad. Na plochých střechách lze kamenivo použít ke zhotovení spádové vrstvy. Přesná skladba závisí na návrhu stavby.",
     links: [productLinks.floors, productLinks.roofs, productLinks.thermboard],
   },
-  "delici-pricky": {
-    title: productLinks.partitions.title,
-    subtitle: "Vnitřní dělicí konstrukce s deskami ThermBoard",
-    lead: "Systémové desky ThermBoard lze použít při budování dělicích příček. Skladba příčky se volí podle požadavků konkrétní stavby.",
-    image: { src: "/produkty/thermboard-rez.webp", alt: "Technické schéma desky ThermBoard s detailem spoje" },
-    heading: "Podklady k návrhu příčky",
-    detail: "Při poptávce uveďte rozměry a účel příčky a požadavky na její vlastnosti. Rozměry desek, jejich skladbu a detail spoje najdete na stránce ThermBoard.",
-    links: [productLinks.thermboard, productLinks.ecowall],
-  },
   "suche-podlahy": {
     title: productLinks.floors.title,
     subtitle: "Vyrovnání podkladu a systémové stavební desky",

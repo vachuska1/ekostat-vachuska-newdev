@@ -7,7 +7,7 @@ const products = [
   { ...productLinks.aggregate, label: "Stavební materiály", image: "/produkty/ekostab-4-8.webp", text: "Lehké umělé kamenivo EKOSTAB pro vyrovnávací podsyp a zakrytí rozvodů." },
   { ...productLinks.thermboard, label: "Stavební desky", image: "/produkty/thermboard.webp", text: "Sendvičové desky pro suché podlahy, příčky a předsazené stěny." },
   { ...productLinks.ecowall, label: "Stavební systémy", image: "/produkty/ecowall.webp", text: "Tenká odvětrávaná předsazená stěna s deskami ThermBoard." },
-  { ...productLinks.partitions, label: "Stavební systémy", image: "/produkty/thermboard-rez.webp", text: "Řešení pro členění vnitřních prostor." },
+  { ...productLinks.partitions, label: "Stavební systémy", image: "/produkty/pricka-sestava.webp", text: "Superlehká příčka pro sklepní kóje, sklady, dílny a šatny." },
   { ...productLinks.floors, label: "Stavební systémy", image: "/produkty/thermboard-podlaha.webp", text: "Podlahové konstrukce s lehkým vyrovnávacím podsypem." },
   { title: "Variabilní modulární rampy", label: "Nakládání s odpady", image: "/produkty/rampa-celek.webp", text: "Modulární řešení pro sběrné dvory, které usnadňuje třídění i manipulaci s odpady.", href: "/nakladani-s-odpady#variabilni-rampy" },
   { title: "Modulové ploty", label: "Stavební systémy", image: "/plot1.jpg", text: "Prohlédněte si naše modulové ploty a možnosti jejich využití.", href: "/vyrobky/modulove-ploty" },
